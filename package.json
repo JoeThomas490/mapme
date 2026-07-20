@@ -1,0 +1,55 @@
+{
+  "name": "mapme",
+  "version": "0.1.0",
+  "description": "A lightweight web component that renders an SVG world map highlighting visited countries",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/mapme.js",
+  "module": "./dist/mapme.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/mapme.js"
+    },
+    "./element": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/mapme.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "./dist/mapme.js"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "lint": "eslint src/",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "npm run build && npm run dev --prefix demo",
+    "demo:watch": "node scripts/demo-watch.mjs"
+  },
+  "keywords": [
+    "web-component",
+    "world-map",
+    "svg",
+    "visited-countries",
+    "astro",
+    "custom-element"
+  ],
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "@typescript-eslint/parser": "^8.46.2",
+    "eslint": "^9.39.2",
+    "happy-dom": "^20.0.11",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.5",
+    "vite-plugin-dts": "^5.0.3",
+    "vitest": "^4.1.10"
+  }
+}

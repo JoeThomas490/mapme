@@ -1,0 +1,85 @@
+:host {
+  display: block;
+  --mapme-fill: #d4d4d8;
+  --mapme-visited-fill: #3b82f6;
+  --mapme-stroke: #ffffff;
+  --mapme-hover-fill: #93c5fd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host(:not([theme="light"])) {
+    --mapme-fill: #3f3f46;
+    --mapme-visited-fill: #60a5fa;
+    --mapme-stroke: #18181b;
+    --mapme-hover-fill: #93c5fd;
+  }
+}
+
+:host([theme="dark"]) {
+  --mapme-fill: #3f3f46;
+  --mapme-visited-fill: #60a5fa;
+  --mapme-stroke: #18181b;
+  --mapme-hover-fill: #93c5fd;
+}
+
+:host([theme="light"]) {
+  --mapme-fill: #d4d4d8;
+  --mapme-visited-fill: #3b82f6;
+  --mapme-stroke: #ffffff;
+  --mapme-hover-fill: #93c5fd;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-root {
+  position: relative;
+}
+
+.country {
+  fill: var(--mapme-fill);
+  stroke: var(--mapme-stroke);
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.country:hover,
+.country:focus-visible {
+  fill: var(--mapme-hover-fill);
+}
+
+.country.visited {
+  fill: var(--mapme-visited-fill);
+}
+
+.country.visited:hover,
+.country.visited:focus-visible {
+  fill: var(--mapme-hover-fill);
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.25rem;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  font: 0.75rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+#tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+}

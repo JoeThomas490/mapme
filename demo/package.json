@@ -1,0 +1,14 @@
+{
+  "name": "mapme-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.16.4",
+    "mapme": "file:.."
+  }
+}
