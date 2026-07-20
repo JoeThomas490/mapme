@@ -1,8 +1,8 @@
 # mapme
 
-A lightweight `<mapme-map>` web component that renders an SVG world map and highlights countries you've visited.
+A lightweight `<mapme-map>` web component that renders an SVG world map and highlights countries with specified codes.
 
-Zero runtime framework dependencies — just import the package to register the custom element.
+Built for personal website to highlight countries I've travelled to.
 
 ## Install
 
@@ -14,7 +14,7 @@ For local development in this repo:
 
 ```bash
 npm install
-npm run build
+npm run demo:watch
 ```
 
 Link from another project via `file:` or workspace:
@@ -83,26 +83,22 @@ map.addEventListener("mapme:country-click", (event) => {
 
 Set CSS custom properties on the host element:
 
-| Variable | Default (light) | Description |
-| --- | --- | --- |
-| `--mapme-fill` | `#d4d4d8` | Unvisited country fill |
-| `--mapme-visited-fill` | `#3b82f6` | Visited country fill |
-| `--mapme-stroke` | `#ffffff` | Country border |
-| `--mapme-hover-fill` | `#93c5fd` | Hover/focus fill |
+| Variable               | Default (light) | Description            |
+| ---------------------- | --------------- | ---------------------- |
+| `--mapme-fill`         | `#d4d4d8`       | Unvisited country fill |
+| `--mapme-visited-fill` | `#3b82f6`       | Visited country fill   |
+| `--mapme-stroke`       | `#ffffff`       | Country border         |
+| `--mapme-hover-fill`   | `#93c5fd`       | Hover/focus fill       |
 
 Use `theme="light"` or `theme="dark"` to override `prefers-color-scheme` defaults.
 
 ```html
-<mapme-map
-  theme="dark"
-  style="--mapme-visited-fill: #22c55e;"
-></mapme-map>
+<mapme-map theme="dark" style="--mapme-visited-fill: #22c55e;"></mapme-map>
 ```
 
 ## Development
 
 ```bash
-npm run dev          # Vite dev page (index.html)
 npm run demo         # Astro demo (one-off build + dev)
 npm run demo:watch   # Rebuild mapme on src changes + Astro dev
 npm test             # Vitest
